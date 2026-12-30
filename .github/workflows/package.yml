@@ -220,9 +220,12 @@ jobs:
           chmod +x /usr/local/bin/ipsw
           mkdir -p /tmp/glslang && curl -fsSL https://github.com/KhronosGroup/glslang/releases/download/16.7.0/glslang-16.7.0-macos-universal-release.tar.gz | tar -xz -C /tmp/glslang
           cp -f /tmp/glslang/bin/glslang* /usr/local/bin/ && rm -rf /tmp/glslang
+          [ -d /usr/local/opt/openssl@3/include/openssl ] || brew install openssl@3
           LLVM_PREFIX=$(brew --prefix llvm@18)
           ln -sfn "$LLVM_PREFIX" /usr/local/opt/llvm
-          ln -sf "$LLVM_PREFIX/bin/llvm-objcopy" /usr/local/bin/llvm-objcopy
+          for tbin in llvm-objcopy llvm-objdump llvm-nm llvm-as llvm-strip; do
+            [ -x "$LLVM_PREFIX/bin/$tbin" ] && ln -sf "$LLVM_PREFIX/bin/$tbin" "/usr/local/bin/$tbin"
+          done
           if [ -x "$LLVM_PREFIX/bin/lld-link" ]; then
             LLD_PREFIX="$LLVM_PREFIX"
           else
