@@ -63,7 +63,7 @@ concurrency:
 
 jobs:
   package:
-    runs-on: macos-15-intel
+    runs-on: macos-26
     timeout-minutes: 360
     env:
       HOMEBREW_NO_AUTO_UPDATE: 1
@@ -209,29 +209,10 @@ jobs:
           DEVELOPER_DIR="$XCODE_DEV" xcrun --sdk iphoneos --show-sdk-version
 
       - name: tools
-        env:
-          HOMEBREW_NO_AUTO_UPDATE: 1
-          HOMEBREW_NO_INSTALL_UPGRADE: 1
-          HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK: 1
         run: |
-          # Reuse preinstalled cmake, ninja, zstd, pkgconf, rustup, and Homebrew llvm@18 on macos-15-intel
-          brew install dtc mtools bison unifdef
-          curl -fsSL https://github.com/blacktop/ipsw/releases/download/v3.1.764/ipsw_3.1.764_macOS_x86_64.tar.gz | tar -xz -C /usr/local/bin ipsw
-          chmod +x /usr/local/bin/ipsw
-          mkdir -p /tmp/glslang && curl -fsSL https://github.com/KhronosGroup/glslang/releases/download/16.7.0/glslang-16.7.0-macos-universal-release.tar.gz | tar -xz -C /tmp/glslang
-          cp -f /tmp/glslang/bin/glslang* /usr/local/bin/ && rm -rf /tmp/glslang
-          [ -d /usr/local/opt/openssl@3/include/openssl ] || brew install openssl@3
-          LLVM_PREFIX=$(brew --prefix llvm@18)
-          ln -sfn "$LLVM_PREFIX" /usr/local/opt/llvm
-          for tbin in llvm-objcopy llvm-objdump llvm-nm llvm-as llvm-strip; do
-            [ -x "$LLVM_PREFIX/bin/$tbin" ] && ln -sf "$LLVM_PREFIX/bin/$tbin" "/usr/local/bin/$tbin"
-          done
-          if [ -x "$LLVM_PREFIX/bin/lld-link" ]; then
-            LLD_PREFIX="$LLVM_PREFIX"
-          else
-            brew install lld@18 || brew install lld
-            LLD_PREFIX=$(brew --prefix lld@18 2>/dev/null || brew --prefix lld)
-          fi
+          brew install dtc llvm lld cmake mtools ninja bison pkgconf rustup blacktop/tap/ipsw unifdef zstd openssl@3 glslang
+          LLVM_PREFIX=$(brew --prefix llvm)
+          LLD_PREFIX=$(brew --prefix lld)
           BISON_PREFIX=$(brew --prefix bison)
           # Keep Homebrew llvm OFF PATH so Xcode clang compiles XNU/macOS cleanly.
           {
