@@ -221,6 +221,8 @@ jobs:
           mkdir -p /tmp/glslang && curl -fsSL https://github.com/KhronosGroup/glslang/releases/download/16.7.0/glslang-16.7.0-macos-universal-release.tar.gz | tar -xz -C /tmp/glslang
           cp -f /tmp/glslang/bin/glslang* /usr/local/bin/ && rm -rf /tmp/glslang
           LLVM_PREFIX=$(brew --prefix llvm@18)
+          ln -sfn "$LLVM_PREFIX" /usr/local/opt/llvm
+          ln -sf "$LLVM_PREFIX/bin/llvm-objcopy" /usr/local/bin/llvm-objcopy
           if [ -x "$LLVM_PREFIX/bin/lld-link" ]; then
             LLD_PREFIX="$LLVM_PREFIX"
           else
