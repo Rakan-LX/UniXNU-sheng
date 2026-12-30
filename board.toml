@@ -14,8 +14,10 @@
 
 
 ["userdata"]
-"first_lba" = 3094592
-"last_lba" = 64007162
+# Dual boot: root image and Data live in the 150 GiB unixnu partition carved from userdata.
+"partition" = "unixnu"
+"first_lba" = 24685312
+"last_lba" = 64006911
 "lba_bytes" = 4096
 
 
@@ -86,7 +88,7 @@
 "dram_size" = "0x80000000"
 "skip_setup_tool" = "scripts/seed-data-skip-setup.py"
 "panic_screen" = true
-"kernel_args" = ["-v", "serial=3", "debug=0x14e", "kt_fixed_zones=120", "-no_slto_panic", "use_contiguous_hint=0", "native-source-storage=1", "native-ufs-root=1", "offline-mobile-graphics-load=1", "offline-mobile-graphics-client=1", "offline-legacy-register=1", "offline-legacy-gop=1", "offline-legacy-unit-scale=2", "offline-legacy-pm=1", "offline-legacy-validate=1", "offline-legacy-transfer=1", "offline-legacy-cpu-present=1", "offline-legacy-phase=4", "offline-key-events=1", "aks=1", "aks-sls=3", "offline-hid-input=1", "offline-hid-home=1", "touch=4", "touch-hid=1", "buttons=1", "keyboard=1", "log=1", "smp=1", "armcpu-spi-ipi=1", "armcpu-self-ipi=1", "data-persist=2", "adsp=2", "audio=12", "wifi=5", "bluetooth=1", "backlight=1", "cpufreq=4", "gpu-power=9", "gpu-metal=1", "fb-gpu=1", "fb-bgra=1", "dpu-scanout=2", "no-lc=1", "vsync=120", "vsync-fixed=1", "gpu-dcvs=1", "disable-watchdogd=1", "lite=1", "gpu-addon=1", "usb=1", "appsync=1"]
+"kernel_args" = ["-v", "serial=3", "debug=0x14e", "kt_fixed_zones=120", "-no_slto_panic", "use_contiguous_hint=0", "native-source-storage=1", "native-ufs-root=1", "native-ufs-partition=unixnu", "offline-mobile-graphics-load=1", "offline-mobile-graphics-client=1", "offline-legacy-register=1", "offline-legacy-gop=1", "offline-legacy-unit-scale=2", "offline-legacy-pm=1", "offline-legacy-validate=1", "offline-legacy-transfer=1", "offline-legacy-cpu-present=1", "offline-legacy-phase=4", "offline-key-events=1", "aks=1", "aks-sls=3", "offline-hid-input=1", "offline-hid-home=1", "touch=4", "touch-hid=1", "buttons=1", "keyboard=1", "log=1", "smp=1", "armcpu-spi-ipi=1", "armcpu-self-ipi=1", "data-persist=2", "adsp=2", "audio=12", "wifi=5", "bluetooth=1", "backlight=1", "cpufreq=4", "gpu-power=9", "gpu-metal=1", "fb-gpu=1", "fb-bgra=1", "dpu-scanout=2", "no-lc=1", "vsync=120", "vsync-fixed=1", "gpu-dcvs=1", "disable-watchdogd=1", "lite=1", "gpu-addon=1", "usb=1", "appsync=1"]
 
 [payload.runtime]
 tool = "scripts/build-boot-runtime.py"
@@ -373,7 +375,7 @@ ramdisk_max_bytes = 199229440
 "skip_setup" = true
 # The persistent Data store sits below the 1 GiB log reserve at the end of userdata and must clear the root image
 # (16.4 GiB with OS, SystemOS, App and their .vroot tables). 215 GiB overlapped it by 36 MiB; 210 GiB leaves 5 GiB.
-"data_gib" = 210
+"data_gib" = 130
 # The owner apfs_boot_util for the read-only root container (launchd mount-phase-1/2), with apfs-boot-shim=1.
 "boot_shims" = true
 # Mode B Stock Dolby DAP + CS35L43 HALO DSP audio server plug-in in /Library/Audio/Plug-Ins/HAL (Library/ files of addon).
